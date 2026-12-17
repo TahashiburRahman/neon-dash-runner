@@ -1,0 +1,95 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/actors/obstacle.tscn" id="3_obstacle"]
+[ext_resource type="PackedScene" path="res://scenes/actors/pickup.tscn" id="4_pickup"]
+[ext_resource type="Script" path="res://scripts/city_backdrop.gd" id="5_backdrop"]
+[ext_resource type="Script" path="res://scripts/particle_renderer.gd" id="6_particles"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Backgrounds/Default/background_solid_sky.png" id="7_sky"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Backgrounds/Default/background_clouds.png" id="8_clouds"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Backgrounds/Default/background_color_trees.png" id="9_trees"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Tiles/Default/terrain_purple_horizontal_middle.png" id="10_ground"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Tiles/Default/terrain_stone_horizontal_middle.png" id="11_road"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(4000, 100)
+
+[node name="NeonDash" type="Node2D"]
+script = ExtResource("1_game")
+obstacle_scene = ExtResource("3_obstacle")
+pickup_scene = ExtResource("4_pickup")
+
+[node name="CityBackdrop" type="ParallaxBackground" parent="."]
+script = ExtResource("5_backdrop")
+
+[node name="Sky" type="ParallaxLayer" parent="CityBackdrop"]
+motion_scale = Vector2(0.015, 0.0)
+
+[node name="SkySprite" type="Sprite2D" parent="CityBackdrop/Sky"]
+texture = ExtResource("7_sky")
+modulate = Color(0.17, 0.22, 0.48, 1)
+centered = false
+texture_repeat = 1
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
+
+[node name="Clouds" type="ParallaxLayer" parent="CityBackdrop"]
+motion_scale = Vector2(0.06, 0.0)
+
+[node name="CloudSprite" type="Sprite2D" parent="CityBackdrop/Clouds"]
+texture = ExtResource("8_clouds")
+modulate = Color(0.29, 0.37, 0.62, 0.38)
+centered = false
+texture_repeat = 1
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
+
+[node name="Trees" type="ParallaxLayer" parent="CityBackdrop"]
+motion_scale = Vector2(0.14, 0.0)
+
+[node name="TreesSprite" type="Sprite2D" parent="CityBackdrop/Trees"]
+texture = ExtResource("9_trees")
+modulate = Color(0.13, 0.25, 0.39, 0.58)
+centered = false
+texture_repeat = 1
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
+
+[node name="GroundTiles" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Grass" type="Sprite2D" parent="GroundTiles"]
+position = Vector2(0, 610)
+texture = ExtResource("10_ground")
+centered = false
+texture_repeat = 1
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 64)
+texture_filter = 1
+
+[node name="Stone" type="Sprite2D" parent="GroundTiles"]
+position = Vector2(0, 674)
+texture = ExtResource("11_road")
+centered = false
+texture_repeat = 1
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 64)
+texture_filter = 1
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(190, 610)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+enabled = true
+
+[node name="ParticleRenderer" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("6_particles")

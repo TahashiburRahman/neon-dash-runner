@@ -1,0 +1,15 @@
+# Godot-generated editor/import cache
+**/.godot/
+
+# Local editor settings and Git LFS cache
+/.vscode/
+/lfs/
+
+# Local test and export output
+/build/
+/test_shots/
+
+# Legacy and unrelated files in the local workspace
+/backup_v1/
+/_skills/
+/Kenney-New-Platformer-Pack.zip
